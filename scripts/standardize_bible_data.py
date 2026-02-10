@@ -2,12 +2,13 @@
 import json
 import sqlite3
 import re
+import gzip
 
 DATA_DIR = "data"
 KJV_PATH = f"{DATA_DIR}/en_kjv.json"
 CUV_PATH = f"{DATA_DIR}/zh_cuv.json"
 SQLITE_PATH = f"{DATA_DIR}/commentaries.sqlite"
-OUTPUT_PATH = f"{DATA_DIR}/bible_rag_data.jsonl"
+OUTPUT_PATH = f"{DATA_DIR}/bible_rag_data.jsonl.gz"
 
 def normalize_book_name(name):
     # Remove spaces and lowercase
@@ -32,7 +33,7 @@ def main():
     # Create a map for CUV books if structure differs, preventing index errors
     # Assuming CUV has same number of books and order for now.
     
-    with open(OUTPUT_PATH, 'w', encoding='utf-8') as out_f:
+    with gzip.open(OUTPUT_PATH, 'wt', encoding='utf-8') as out_f:
         for book_idx, kjv_book in enumerate(kjv_data):
             book_name = kjv_book['name']
             sqlite_book = normalize_book_name(book_name)

@@ -3,8 +3,9 @@ import json
 import chromadb
 from chromadb.utils import embedding_functions
 import os
+import gzip
 
-DATA_FILE = "data/bible_rag_data.jsonl"
+DATA_FILE = "data/bible_rag_data.jsonl.gz"
 DB_PATH = "data/chroma_db"
 COLLECTION_NAME = "bible_verses"
 
@@ -29,7 +30,7 @@ def main():
     metadatas = []
     ids = []
     
-    with open(DATA_FILE, 'r', encoding='utf-8') as f:
+    with gzip.open(DATA_FILE, 'rt', encoding='utf-8') as f:
         for idx, line in enumerate(f):
             if not line.strip():
                 continue
